@@ -3,7 +3,7 @@ import { roomManager } from '@/lib/rooms';
 
 export async function POST() {
   try {
-    // 创建新房间
+    // Create new room
     const room = roomManager.createRoom();
 
     return NextResponse.json({
@@ -14,22 +14,22 @@ export async function POST() {
         createdAt: room.createdAt.toISOString(),
         lastActiveAt: room.lastActiveAt.toISOString(),
       },
-      message: '房间创建成功',
+      message: 'Room created successfully',
     });
   } catch (error) {
-    console.error('创建房间失败:', error);
+    console.error('Failed to create room:', error);
     return NextResponse.json(
       {
         success: false,
-        error: '创建房间失败',
-        message: '服务器内部错误',
+        error: 'Failed to create room',
+        message: 'Internal server error',
       },
       { status: 500 }
     );
   }
 }
 
-// 可选：添加 GET 路由用于调试，获取房间统计信息
+// Optional: Add GET route for debugging, get room statistics
 export async function GET() {
   try {
     const roomCount = roomManager.getRoomCount();
@@ -46,15 +46,15 @@ export async function GET() {
           inviteUrl: room.inviteUrl,
         })),
       },
-      message: '获取房间列表成功',
+      message: 'Room list retrieved successfully',
     });
   } catch (error) {
-    console.error('获取房间列表失败:', error);
+    console.error('Failed to get room list:', error);
     return NextResponse.json(
       {
         success: false,
-        error: '获取房间列表失败',
-        message: '服务器内部错误',
+        error: 'Failed to get room list',
+        message: 'Internal server error',
       },
       { status: 500 }
     );

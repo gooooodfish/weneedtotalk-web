@@ -17,14 +17,14 @@ class RoomManager {
   }
 
   /**
-   * 生成短 UUID (8位)
+   * Generate short UUID (8 characters)
    */
   private generateShortUUID(): string {
     return randomUUID().replace(/-/g, '').substring(0, 8);
   }
 
   /**
-   * 生成邀请链接
+   * Generate invite URL
    */
   private generateInviteUrl(roomId: string): string {
     const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
@@ -32,7 +32,7 @@ class RoomManager {
   }
 
   /**
-   * 创建新房间
+   * Create new room
    */
   createRoom(): Room {
     const roomId = this.generateShortUUID();
@@ -50,7 +50,7 @@ class RoomManager {
   }
 
   /**
-   * 获取房间信息
+   * Get room information
    */
   getRoom(roomId: string): Room | null {
     const room = this.rooms.get(roomId);
@@ -58,7 +58,7 @@ class RoomManager {
       return null;
     }
 
-    // 检查是否过期
+    // Check if expired
     const expiryTime = new Date(
       room.lastActiveAt.getTime() + this.EXPIRY_HOURS * 60 * 60 * 1000
     );
@@ -71,7 +71,7 @@ class RoomManager {
   }
 
   /**
-   * 刷新房间活跃时间
+   * Refresh room activity time
    */
   refreshRoom(roomId: string): boolean {
     const room = this.rooms.get(roomId);
@@ -79,7 +79,7 @@ class RoomManager {
       return false;
     }
 
-    // 检查是否过期
+    // Check if expired
     const expiryTime = new Date(
       room.lastActiveAt.getTime() + this.EXPIRY_HOURS * 60 * 60 * 1000
     );
@@ -88,35 +88,35 @@ class RoomManager {
       return false;
     }
 
-    // 更新最后活跃时间
+    // Update last active time
     room.lastActiveAt = new Date();
     this.rooms.set(roomId, room);
     return true;
   }
 
   /**
-   * 删除房间
+   * Delete room
    */
   deleteRoom(roomId: string): boolean {
     return this.rooms.delete(roomId);
   }
 
   /**
-   * 获取所有房间（用于调试）
+   * Get all rooms (for debugging)
    */
   getAllRooms(): Room[] {
     return Array.from(this.rooms.values());
   }
 
   /**
-   * 获取房间数量
+   * Get room count
    */
   getRoomCount(): number {
     return this.rooms.size;
   }
 
   /**
-   * 清理过期房间
+   * Clean up expired rooms
    */
   private cleanupExpiredRooms(): void {
     const now = new Date();
@@ -141,18 +141,18 @@ class RoomManager {
   }
 
   /**
-   * 启动定期清理
+   * Start periodic cleanup
    */
   private startCleanup(): void {
-    // 每小时清理一次过期房间
+    // Clean up expired rooms every hour
     this.cleanupInterval = setInterval(
       () => {
         this.cleanupExpiredRooms();
       },
       60 * 60 * 1000
-    ); // 1小时
+    ); // 1 hour
 
-    // 应用退出时清理定时器
+    // Clean up timer on app exit
     process.on('SIGINT', () => {
       this.stopCleanup();
     });
@@ -162,7 +162,7 @@ class RoomManager {
   }
 
   /**
-   * 停止清理定时器
+   * Stop cleanup timer
    */
   private stopCleanup(): void {
     if (this.cleanupInterval) {
@@ -172,5 +172,5 @@ class RoomManager {
   }
 }
 
-// 创建全局房间管理器实例
+// Create global room manager instance
 export const roomManager = new RoomManager();

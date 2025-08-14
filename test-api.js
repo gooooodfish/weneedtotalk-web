@@ -1,67 +1,65 @@
-// 简单的 API 测试脚本
+// Simple API test script
 const BASE_URL = 'http://localhost:3000';
 
 async function testAPI() {
-  console.log('🧪 开始测试房间管理 API...\n');
+  console.log('🧪 Starting room management API test...\n');
 
   try {
-    // 1. 创建房间
-    console.log('1️⃣ 创建新房间...');
+    // 1. Create room
+    console.log('1️⃣ Creating new room...');
     const createResponse = await fetch(`${BASE_URL}/api/rooms`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
     });
     const createResult = await createResponse.json();
-    
+
     if (createResult.success) {
-      console.log('✅ 房间创建成功:', createResult.data.roomId);
+      console.log('✅ Room created successfully:', createResult.data.roomId);
       const roomId = createResult.data.roomId;
-      
-      // 2. 验证房间
-      console.log('\n2️⃣ 验证房间...');
+
+      // 2. Validate room
+      console.log('\n2️⃣ Validating room...');
       const validateResponse = await fetch(`${BASE_URL}/api/rooms/${roomId}`);
       const validateResult = await validateResponse.json();
-      
+
       if (validateResult.success) {
-        console.log('✅ 房间验证成功');
+        console.log('✅ Room validated successfully');
       } else {
-        console.log('❌ 房间验证失败:', validateResult.message);
+        console.log('❌ Room validation failed:', validateResult.message);
       }
-      
-      // 3. 获取房间列表
-      console.log('\n3️⃣ 获取房间列表...');
+
+      // 3. Get room list
+      console.log('\n3️⃣ Getting room list...');
       const listResponse = await fetch(`${BASE_URL}/api/rooms`);
       const listResult = await listResponse.json();
-      
+
       if (listResult.success) {
-        console.log(`✅ 获取到 ${listResult.data.roomCount} 个房间`);
+        console.log(`✅ Found ${listResult.data.roomCount} rooms`);
       } else {
-        console.log('❌ 获取房间列表失败:', listResult.message);
+        console.log('❌ Failed to get room list:', listResult.message);
       }
-      
-      // 4. 删除房间
-      console.log('\n4️⃣ 删除房间...');
+
+      // 4. Delete room
+      console.log('\n4️⃣ Deleting room...');
       const deleteResponse = await fetch(`${BASE_URL}/api/rooms/${roomId}`, {
         method: 'DELETE',
       });
       const deleteResult = await deleteResponse.json();
-      
+
       if (deleteResult.success) {
-        console.log('✅ 房间删除成功');
+        console.log('✅ Room deleted successfully');
       } else {
-        console.log('❌ 房间删除失败:', deleteResult.message);
+        console.log('❌ Room deletion failed:', deleteResult.message);
       }
-      
     } else {
-      console.log('❌ 房间创建失败:', createResult.message);
+      console.log('❌ Room creation failed:', createResult.message);
     }
-    
   } catch (error) {
-    console.error('❌ 测试过程中发生错误:', error.message);
+    console.error('❌ Error occurred during test:', error.message);
   }
-  
-  console.log('\n🏁 测试完成！');
+
+  console.log('\n🏁 Test completed!');
 }
 
-// 运行测试
+// Run test
 testAPI();

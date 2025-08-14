@@ -10,10 +10,10 @@ export default function Home() {
             WeNeedToTalk
           </h1>
           <p className="text-xl text-gray-600 dark:text-gray-300">
-            现代化的聊天应用
+            Modern Chat Application
           </p>
           <p className="text-sm text-gray-500 dark:text-gray-400 mt-2">
-            构建于 Next.js 14 + TypeScript + Tailwind CSS
+            Built with Next.js 14 + TypeScript + Tailwind CSS
           </p>
         </header>
 
@@ -21,7 +21,7 @@ export default function Home() {
           <div className="grid md:grid-cols-2 gap-8 mb-12">
             <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6">
               <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-4">
-                功能特性
+                Features
               </h2>
               <ul className="space-y-3 text-gray-600 dark:text-gray-300">
                 <li className="flex items-center">
@@ -30,11 +30,11 @@ export default function Home() {
                 </li>
                 <li className="flex items-center">
                   <span className="w-2 h-2 bg-green-500 rounded-full mr-3"></span>
-                  TypeScript 支持
+                  TypeScript Support
                 </li>
                 <li className="flex items-center">
                   <span className="w-2 h-2 bg-green-500 rounded-full mr-3"></span>
-                  Tailwind CSS 样式
+                  Tailwind CSS Styling
                 </li>
                 <li className="flex items-center">
                   <span className="w-2 h-2 bg-green-500 rounded-full mr-3"></span>
@@ -42,23 +42,23 @@ export default function Home() {
                 </li>
                 <li className="flex items-center">
                   <span className="w-2 h-2 bg-green-500 rounded-full mr-3"></span>
-                  PWA 支持
+                  PWA Support
                 </li>
                 <li className="flex items-center">
                   <span className="w-2 h-2 bg-green-500 rounded-full mr-3"></span>
-                  环境变量配置
+                  Environment Variables
                 </li>
               </ul>
             </div>
 
             <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6">
               <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-4">
-                技术栈
+                Tech Stack
               </h2>
               <div className="space-y-3">
                 <div className="flex justify-between items-center">
                   <span className="text-gray-600 dark:text-gray-300">
-                    前端框架
+                    Frontend Framework
                   </span>
                   <span className="text-blue-600 dark:text-blue-400 font-medium">
                     Next.js 14
@@ -66,7 +66,7 @@ export default function Home() {
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-gray-600 dark:text-gray-300">
-                    开发语言
+                    Language
                   </span>
                   <span className="text-blue-600 dark:text-blue-400 font-medium">
                     TypeScript
@@ -74,7 +74,7 @@ export default function Home() {
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-gray-600 dark:text-gray-300">
-                    样式框架
+                    Styling Framework
                   </span>
                   <span className="text-blue-600 dark:text-blue-400 font-medium">
                     Tailwind CSS
@@ -82,7 +82,7 @@ export default function Home() {
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-gray-600 dark:text-gray-300">
-                    代码规范
+                    Code Quality
                   </span>
                   <span className="text-blue-600 dark:text-blue-400 font-medium">
                     ESLint + Prettier
@@ -90,7 +90,7 @@ export default function Home() {
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-gray-600 dark:text-gray-300">
-                    PWA 支持
+                    PWA Support
                   </span>
                   <span className="text-blue-600 dark:text-blue-400 font-medium">
                     next-pwa
@@ -102,36 +102,36 @@ export default function Home() {
 
           <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6 mb-8">
             <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-4">
-              快速开始
+              Quick Start
             </h2>
             <div className="space-y-4">
               <div className="flex items-center space-x-4">
                 <a href="/rooms">
                   <Button variant="primary" size="md">
-                    房间管理
+                    Room Management
                   </Button>
                 </a>
                 <Button variant="outline" size="md">
-                  查看文档
+                  View Docs
                 </Button>
                 <Button variant="ghost" size="md">
-                  了解更多
+                  Learn More
                 </Button>
               </div>
               <p className="text-sm text-gray-500 dark:text-gray-400">
-                当前时间: {formatDate(new Date())}
+                Current Time: {formatDate(new Date())}
               </p>
             </div>
           </div>
 
           <div className="text-center">
             <p className="text-gray-500 dark:text-gray-400">
-              API 测试:{' '}
+              Room Management:{' '}
               <a
-                href="/api/hello"
+                href="/rooms"
                 className="text-blue-600 dark:text-blue-400 hover:underline"
               >
-                /api/hello
+                /rooms
               </a>
             </p>
           </div>
