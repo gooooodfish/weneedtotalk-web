@@ -1,70 +1,70 @@
 # WeNeedToTalk
 
-一个现代化的聊天应用，构建于 Next.js 14 + TypeScript + Tailwind CSS。
+A modern chat application built with Next.js 14 + TypeScript + Tailwind CSS.
 
-## 🚀 功能特性
+## 🚀 Features
 
-- ✅ **Next.js 14** - 使用最新的 App Router
-- ✅ **TypeScript** - 完整的类型安全
-- ✅ **Tailwind CSS** - 现代化的样式框架
-- ✅ **ESLint + Prettier** - 代码规范和格式化
-- ✅ **PWA 支持** - 渐进式 Web 应用
-- ✅ **环境变量** - 安全的配置管理
-- ✅ **响应式设计** - 支持移动端和桌面端
+- ✅ **Next.js 14** - Using the latest App Router
+- ✅ **TypeScript** - Complete type safety
+- ✅ **Tailwind CSS** - Modern styling framework
+- ✅ **ESLint + Prettier** - Code standards and formatting
+- ✅ **PWA Support** - Progressive Web Application
+- ✅ **Environment Variables** - Secure configuration management
+- ✅ **Responsive Design** - Support for mobile and desktop
 
-## 📁 项目结构
+## 📁 Project Structure
 
 ```
 weneedtotalk-web/
 ├── src/
 │   ├── app/                 # Next.js App Router
-│   │   ├── api/            # API 路由
-│   │   ├── globals.css     # 全局样式
-│   │   ├── layout.tsx      # 根布局
-│   │   └── page.tsx        # 首页
-│   ├── components/         # 可重用组件
-│   │   └── Button.tsx      # 按钮组件
-│   └── lib/               # 工具函数
-│       └── utils.ts        # 通用工具
-├── public/                # 静态资源
-│   └── manifest.json      # PWA 清单
-├── .env.local            # 环境变量
-├── .prettierrc           # Prettier 配置
-├── eslint.config.mjs     # ESLint 配置
-└── next.config.ts        # Next.js 配置
+│   │   ├── api/            # API routes
+│   │   ├── globals.css     # Global styles
+│   │   ├── layout.tsx      # Root layout
+│   │   └── page.tsx        # Home page
+│   ├── components/         # Reusable components
+│   │   └── Button.tsx      # Button component
+│   └── lib/               # Utility functions
+│       └── utils.ts        # Common utilities
+├── public/                # Static assets
+│   └── manifest.json      # PWA manifest
+├── .env.local            # Environment variables
+├── .prettierrc           # Prettier configuration
+├── eslint.config.mjs     # ESLint configuration
+└── next.config.ts        # Next.js configuration
 ```
 
-## 🛠️ 技术栈
+## 🛠️ Tech Stack
 
-- **前端框架**: Next.js 14 (App Router)
-- **开发语言**: TypeScript
-- **样式框架**: Tailwind CSS
-- **代码规范**: ESLint + Prettier
-- **PWA 支持**: next-pwa
-- **包管理**: npm
+- **Frontend Framework**: Next.js 14 (App Router)
+- **Development Language**: TypeScript
+- **Styling Framework**: Tailwind CSS
+- **Code Quality**: ESLint + Prettier
+- **PWA Support**: next-pwa
+- **Package Manager**: npm
 
-## 🚀 快速开始
+## 🚀 Quick Start
 
-### 环境要求
+### Requirements
 
 - Node.js 18+
-- npm 或 yarn
+- npm or yarn
 
-### 安装依赖
+### Install Dependencies
 
 ```bash
 npm install
 ```
 
-### 环境配置
+### Environment Configuration
 
-复制环境变量示例文件并配置：
+Copy the environment variables example file and configure:
 
 ```bash
 cp .env.example .env.local
 ```
 
-编辑 `.env.local` 文件，添加你的配置：
+Edit the `.env.local` file and add your configuration:
 
 ```env
 # OpenAI API Configuration
@@ -82,91 +82,91 @@ NEXT_PUBLIC_PWA_THEME_COLOR=#000000
 NEXT_PUBLIC_PWA_BACKGROUND_COLOR=#ffffff
 ```
 
-### 开发模式
+### Development Mode
 
 ```bash
 npm run dev
 ```
 
-访问 [http://localhost:3000](http://localhost:3000) 查看应用。
+Visit [http://localhost:3000](http://localhost:3000) to view the application.
 
-### 构建生产版本
+### Build Production Version
 
 ```bash
 npm run build
 npm start
 ```
 
-## 📝 可用脚本
+## 📝 Available Scripts
 
-- `npm run dev` - 启动开发服务器
-- `npm run build` - 构建生产版本
-- `npm run start` - 启动生产服务器
-- `npm run lint` - 运行 ESLint 检查
-- `npm run lint:fix` - 自动修复 ESLint 问题
-- `npm run format` - 使用 Prettier 格式化代码
-- `npm run format:check` - 检查代码格式
-- `npm run type-check` - 运行 TypeScript 类型检查
+- `npm run dev` - Start development server
+- `npm run build` - Build production version
+- `npm run start` - Start production server
+- `npm run lint` - Run ESLint checks
+- `npm run lint:fix` - Auto-fix ESLint issues
+- `npm run format` - Format code with Prettier
+- `npm run format:check` - Check code formatting
+- `npm run type-check` - Run TypeScript type checking
 
-## 🔧 配置说明
+## 🔧 Configuration Details
 
-### ESLint 配置
+### ESLint Configuration
 
-项目使用 ESLint 进行代码质量检查，配置了以下规则：
+The project uses ESLint for code quality checks with the following rules:
 
-- Next.js 推荐规则
-- TypeScript 支持
-- Prettier 集成
+- Next.js recommended rules
+- TypeScript support
+- Prettier integration
 
-### Prettier 配置
+### Prettier Configuration
 
-统一的代码格式化配置：
+Unified code formatting configuration:
 
-- 单引号
-- 分号结尾
-- 80 字符宽度
-- 2 空格缩进
+- Single quotes
+- Semicolon endings
+- 80 character width
+- 2 space indentation
 
-### PWA 配置
+### PWA Configuration
 
-应用支持 PWA 功能：
+The application supports PWA functionality:
 
-- 可安装到主屏幕
-- 离线缓存
-- 推送通知（待实现）
+- Installable to home screen
+- Offline caching
+- Push notifications (to be implemented)
 
-## 📱 PWA 功能
+## 📱 PWA Features
 
-应用支持渐进式 Web 应用功能：
+The application supports Progressive Web Application features:
 
-1. **可安装**: 可以添加到主屏幕
-2. **离线支持**: 基础页面缓存
-3. **响应式**: 适配各种屏幕尺寸
-4. **快速加载**: 优化的资源加载
+1. **Installable**: Can be added to home screen
+2. **Offline Support**: Basic page caching
+3. **Responsive**: Adapts to various screen sizes
+4. **Fast Loading**: Optimized resource loading
 
-## 🔒 环境变量
+## 🔒 Environment Variables
 
-项目使用环境变量进行配置管理：
+The project uses environment variables for configuration management:
 
-- `OPENAI_API_KEY`: OpenAI API 密钥
-- `NEXT_PUBLIC_*`: 客户端可访问的变量
-- 其他配置变量
+- `OPENAI_API_KEY`: OpenAI API key
+- `NEXT_PUBLIC_*`: Client-accessible variables
+- Other configuration variables
 
-## 🤝 贡献指南
+## 🤝 Contributing
 
-1. Fork 项目
-2. 创建功能分支 (`git checkout -b feature/AmazingFeature`)
-3. 提交更改 (`git commit -m 'Add some AmazingFeature'`)
-4. 推送到分支 (`git push origin feature/AmazingFeature`)
-5. 打开 Pull Request
+1. Fork the project
+2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
 
-## 📄 许可证
+## 📄 License
 
-本项目采用 MIT 许可证 - 查看 [LICENSE](LICENSE) 文件了解详情。
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-## 🙏 致谢
+## 🙏 Acknowledgments
 
-- [Next.js](https://nextjs.org/) - React 框架
-- [Tailwind CSS](https://tailwindcss.com/) - CSS 框架
-- [TypeScript](https://www.typescriptlang.org/) - 类型安全
-- [Vercel](https://vercel.com/) - 部署平台
+- [Next.js](https://nextjs.org/) - React framework
+- [Tailwind CSS](https://tailwindcss.com/) - CSS framework
+- [TypeScript](https://www.typescriptlang.org/) - Type safety
+- [Vercel](https://vercel.com/) - Deployment platform
