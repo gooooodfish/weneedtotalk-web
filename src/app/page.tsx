@@ -106,9 +106,11 @@ export default function Home() {
             </h2>
             <div className="space-y-4">
               <div className="flex items-center space-x-4">
-                <Button variant="primary" size="md">
-                  开始聊天
-                </Button>
+                <a href="/rooms">
+                  <Button variant="primary" size="md">
+                    房间管理
+                  </Button>
+                </a>
                 <Button variant="outline" size="md">
                   查看文档
                 </Button>
